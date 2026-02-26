@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ready to Take Off</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video id="bgVideo" preload="auto">
+        <source src="takeoff.mp4.mp4" type="video/mp4">
+        Your browser does not support HTML5 video.
+    </video>
+
+    <!-- Center Content -->
+    <div class="content">
+        <h1>Ready to take off?</h1>
+        <button id="startBtn">Let's Go</button>
+    </div>
+
+<script>
+    const video = document.getElementById("bgVideo");
+    const button = document.getElementById("startBtn");
+    const content = document.querySelector(".content");
+
+    video.pause();
+
+    button.addEventListener("click", function() {
+        video.play();
+        content.classList.add("fade-out");
+    });
+
+    // Redirect after video ends
+    video.addEventListener("ended", function() {
+        window.location.href = "hangar.html";
+    });
+</script>
+
+</body>
+</html>
